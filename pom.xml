@@ -32,7 +32,6 @@
 		<maven.compiler.target>${java.version}</maven.compiler.target>
 		<lombok.version>1.18.42</lombok.version>
 		<testcontainers.version>1.21.3</testcontainers.version>
-		<wiremock.version>3.13.1</wiremock.version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -97,12 +96,6 @@
 			<groupId>org.testcontainers</groupId>
 			<artifactId>mysql</artifactId>
 			<version>${testcontainers.version}</version>
-			<scope>test</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.wiremock</groupId>
-			<artifactId>wiremock-standalone</artifactId>
-			<version>${wiremock.version}</version>
 			<scope>test</scope>
 		</dependency>
 		<dependency>
