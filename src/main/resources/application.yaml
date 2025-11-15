@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: movie-info-service
+  
+  datasource:
+    url: ${MOVIE_INFO_DB_URL:jdbc:mysql://localhost:3306/movie_info}
+    username: ${MOVIE_INFO_DB_USERNAME:movie}
+    password: ${MOVIE_INFO_DB_PASSWORD:movie}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+  
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 2000ms
+  
+  cache:
+    type: redis
+    redis:
+      time-to-live: 900000
+
+omdb:
+  api:
+    url: www.omdbapi.com
+    key: ${OMDB_API_KEY:42ddfbb2}
+
+tmdb:
+  api:
+    url: api.themoviedb.org
+    version: 3
+    key: ${TMDB_API_KEY:40f88aab6be5c4cdfa793d68f7c43ba9}
+    access-token: ${TMDB_API_TOKEN:eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI0MGY4OGFhYjZiZTVjNGNkZmE3OTNkNjhmN2M0M2JhOSIsIm5iZiI6MTc2Mjk0NzA1Ni42MTc5OTk4LCJzdWIiOiI2OTE0NmZmMDMxMmVjZDI5ODg5YWNmOTciLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0._59razA2Y5CjfV1u0eRB38NQZFrEcNees42rYVWHy3E}
+
+cache:
+  ttl:
+    minutes: 15
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    hu.informula.movie.info.service: INFO
+    org.springframework.cache: DEBUG
+    org.springframework.web: INFO

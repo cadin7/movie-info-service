@@ -1,0 +1,12 @@
+spring:
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+
+logging:
+  level:
+    hu.informula.movie.info.service: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.cache: DEBUG
+

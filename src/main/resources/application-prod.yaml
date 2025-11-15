@@ -1,0 +1,15 @@
+spring:
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+
+cache:
+  ttl:
+    minutes: 30
+
+logging:
+  level:
+    hu.informula.movie.info.service: INFO
+    org.springframework: WARN
+
