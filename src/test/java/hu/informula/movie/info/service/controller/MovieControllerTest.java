@@ -66,9 +66,9 @@ class MovieControllerTest {
             mockMvc.perform(get("/movies/Inception").param("api", "OMDB"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.movies").isArray())
-                .andExpect(jsonPath("$.movies[0].title").value("Inception"))
-                .andExpect(jsonPath("$.movies[0].year").value("2010"))
-                .andExpect(jsonPath("$.movies[0].directors[0]").value("Christopher Nolan"));
+                .andExpect(jsonPath("$.movies[0].Title").value("Inception"))
+                .andExpect(jsonPath("$.movies[0].Year").value("2010"))
+                .andExpect(jsonPath("$.movies[0].Director[0]").value("Christopher Nolan"));
         }
 
         @Test
@@ -113,7 +113,7 @@ class MovieControllerTest {
 
             mockMvc.perform(get("/movies/Test").param("api", "TMDB"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.movies[0].title").value("Test Movie"));
+                .andExpect(jsonPath("$.movies[0].Title").value("Test Movie"));
         }
     }
 }

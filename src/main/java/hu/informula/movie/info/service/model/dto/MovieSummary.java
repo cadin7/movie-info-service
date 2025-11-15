@@ -1,13 +1,14 @@
 package hu.informula.movie.info.service.model.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Builder;
 
 import java.util.List;
 
 @Builder
 public record MovieSummary(
-        String title,
-        String year,
-        List<String> directors
+        @JsonProperty("Title") String title,
+        @JsonProperty("Year") String year,
+        @JsonProperty("Director") List<String> directors
 ) {
 }
