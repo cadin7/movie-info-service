@@ -82,7 +82,9 @@ class MovieInfoServiceIntegrationTest {
 
             assertAll(
                     () -> assertEquals(HttpStatus.OK, response.getStatusCode()),
-                    () -> assertTrue(response.getBody().contains("Inception")),
+                    () -> assertTrue(response.getBody().contains("\"Title\":\"Inception\"")),
+                    () -> assertTrue(response.getBody().contains("\"Year\":\"2000\"")),
+                    () -> assertTrue(response.getBody().contains("\"Director\"")),
                     () -> assertTrue(response.getBody().contains("Sample Director"))
             );
         }

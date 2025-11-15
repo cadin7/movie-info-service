@@ -2,6 +2,10 @@ spring:
   application:
     name: movie-info-service
   
+  threads:
+    virtual:
+      enabled: true
+  
   datasource:
     url: ${MOVIE_INFO_DB_URL:jdbc:mysql://localhost:3306/movie_info}
     username: ${MOVIE_INFO_DB_USERNAME:movie}
